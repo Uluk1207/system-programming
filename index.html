@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Программалоо боюнча электрондук окуу курал</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --sidebar-width: 320px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar стилдери */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            background-color: #1a252f;
+            text-align: center;
+            border-bottom: 1px solid #2c3e50;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            overflow-y: auto;
+            flex: 1;
+            padding: 10px 0;
+        }
+
+        .sidebar-menu li a {
+            display: block;
+            padding: 12px 20px;
+            color: #ecf0f1;
+            text-decoration: none;
+            font-size: 0.95rem;
+            border-left: 4px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .sidebar-menu li a:hover, .sidebar-menu li.active a {
+            background-color: var(--secondary-color);
+            border-left-color: var(--accent-color);
+            color: white;
+        }
+
+        /* Контент бөлүгү */
+        .main-content {
+            flex: 1;
+            height: 100%;
+            overflow-y: auto;
+            padding: 40px;
+            position: relative;
+        }
+
+        .topic-content {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            line-height: 1.6;
+        }
+
+        .topic-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Текст форматтары */
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            margin: 25px 0 15px 0;
+            font-size: 1.4rem;
+        }
+
+        h3 {
+            margin: 15px 0 10px 0;
+            font-size: 1.1rem;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-bottom: 20px;
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        /* Код блоктарынын стили */
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        code {
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            background-color: #eaeaea;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-size: 0.9rem;
+            color: #c7254e;
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: inherit;
+        }
+
+        .lab-task {
+            background-color: #e8f4fd;
+            border-left: 5px solid var(--accent-color);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .lab-task h3 {
+            color: #2980b9;
+            margin-top: 0;
+        }
+
+        /* Негизги бет (Home) */
+        .home-page {
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .home-page h1 {
+            border: none;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .home-page .subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 50px;
+        }
+
+        .author-card {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px 60px;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            margin-top: 20px;
+        }
+
+        .author-card h3 {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #bdc3c7;
+            margin-bottom: 5px;
+        }
+
+        .author-card p {
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>Окуу куралы</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="active"><a onclick="showTopic('home')">Башкы бет</a></li>
+            <li><a onclick="showTopic('topic1')">№1. IDE деген эмне жана ал эмне үчүн керек?</a></li>
+            <li><a onclick="showTopic('topic2')">№2. C# тилинде биринчи Console тиркемеси</a></li>
+            <li><a onclick="showTopic('topic3')">№3. C++ тилинде өзгөрмөлөр, типтер жана эсептөөлөр</a></li>
+            <li><a onclick="showTopic('topic4')">№4. C# тилинде маалымат типтери жана форматтоо</a></li>
+            <li><a onclick="showTopic('topic5')">№5. Шарттуу операторлор (C++ жана C#)</a></li>
+            <li><a onclick="showTopic('topic6')">№6. C# тилинде switch жана тернардык операторлор</a></li>
+            <li><a onclick="showTopic('topic7')">№7. C++ тилинде циклдер (for, while)</a></li>
+            <li><a onclick="showTopic('topic8')">№8. C# тилинде do-while жана ички циклдер</a></li>
+            <li><a onclick="showTopic('topic9')">№9. C++ тилинде бир өлчөмдүү массивдер</a></li>
+            <li><a onclick="showTopic('topic10')">№10. C# тилинде String, Массивдер жана Коллекциялар</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+
+        <div id="home" class="topic-content home-page active">
+            <h1>ПРОГРАММАЛОО ТИЛДЕРИ БОЮНЧА ПРАКТИКАЛЫК КУРАЛ</h1>
+            <p class="subtitle">C++ жана C# тилдеринде программалоонун негиздери</p>
+            
+            <div class="author-card">
+                <h3>Автор:</h3>
+                <p>Токтосунов Улукбек</p>
+            </div>
+        </div>
+
+        <div id="topic1" class="topic-content">
+            <h1>Практикалык иш: IDE деген эмне жана ал эмне үчүн керек?</h1>
+            <h2>1. Программалоо процесси</h2>
+            <p>Программалоо процесси — бул жөн гана текст жазуу эмес. Бул жазылган текстти компьютер түшүнө турган форматка которуу процесси. Бул үчүн бизге IDE (Integrated Development Environment) – Интеграцияланган иштеп чыгуу чөйрөсү керек.</p>
+            <p><strong>IDE төмөнкү компоненттерден турат:</strong></p>
+            <ul>
+                <li><strong>Тексттик редактор:</strong> Кодду жазуу үчүн атайын жасалган. Ал синтаксисти түскө боёп, каталарды алдын ала көрсөтөт.</li>
+                <li><strong>Компилятор:</strong> Сиз жазган "адамга жакын" кодду (жогорку деңгээлдеги тил) машиналык кодго (0 жана 1) айландырат.</li>
+                <li><strong>Debugger (Мүчүлүштүктөрдү оңдоочу):</strong> Программадагы каталарды кадам-кадам менен издөөгө жардам берет.</li>
+            </ul>
+
+            <h2>2. Visual Studio жана Code::Blocks орнотуу нускамасы</h2>
+            <h3>2.1 Visual Studio (Профессионалдар үчүн)</h3>
+            <p>Visual Studio бул Microsoft компаниясы тарабынан иштелип чыккан эң кубаттуу IDE.</p>
+            <ol>
+                <li><strong>Жүктөө:</strong> Расмий сайттан "Community" (акысыз) версиясын жүктөп алыңыз.</li>
+                <li><strong>Орнотуу (Workloads):</strong> Орнотуу терезесинен сөзсүз түрдө "Desktop development with C++" бөлүмүн тандаңыз. Бул жерде С++ компилятору жана керектүү китепканалар камтылган.</li>
+            </ol>
+
+            <h2>3. Программаны компиляциялоо этаптары</h2>
+            <p>Сиз кодду жазып бүткөндөн кийин ал төмөнкүдөй этаптардан өтөт:</p>
+            <ol>
+                <li><strong>Preprocessing (Алдын ала иштетүү):</strong> <code>#include</code> сыяктуу директивалар аткарылат.</li>
+                <li><strong>Compilation (Компиляция):</strong> Сиз жазган тексттик код машиналык кодго айланат.</li>
+                <li><strong>Linking (Байланыштыруу):</strong> Ар кандай китепканалар жана коддор бир бүтүн .exe файлына бириктирилет.</li>
+            </ol>
+            <p>Visual Studio'до иштетүү: <strong>Ctrl + F5</strong> баскычтарын басыңыз. Бул программаны компиляция кылып, консоль терезесин ачат.</p>
+
+            <h2>4. Практикалык мисалдар жана тапшырмалар</h2>
+            <h3>Мисал 1: Маалыматты бир нече сапка чыгаруу</h3>
+            <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    std::cout << "Менин атым: Акыл" << std::endl;
+    std::cout << "Кесибим: Программист" << std::endl;
+    std::cout << "Жашым: 20" << std::endl;
+    return 0;
+}</code></pre>
+
+            <h3>Мисал 2: Жөнөкөй математикалык алгоритм</h3>
+            <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    int a = 15;
+    int b = 10;
+    int summa = a + b;
+    std::cout << "Эки сандын суммасы: " << summa << std::endl;
+    return 0;
+}</code></pre>
+        </div>
+
+        <div id="topic2" class="topic-content">
+            <h1>Практикалык иш: С# тилинде биринчи Console тиркемесин түзүү</h1>
+            <h2>1. .NET платформасы жана С# тилине киришүү</h2>
+            <p>C# - бул Microsoft тарабынан 2000-жылы сунушталган заманбап, объектке багытталган программалоо тили. Ал негизинен .NET платформасында иштейт.</p>
+            <p><strong>.NET деген эмне?</strong> Бул программаларды иштеп чыгуу жана иштетүү үчүн колдонулган чөйрө. Анын негизги артыкчылыктары:</p>
+            <ul>
+                <li><strong>Коопсуздук:</strong> Коддун коопсуздугун көзөмөлдөйт.</li>
+                <li><strong>Автоматтык эстутум башкаруу:</strong> "Garbage Collection" (таштанды жыйноочу) механизми аркылуу эстутумду өзү тазалайт.</li>
+                <li><strong>Көп тармактуулук:</strong> Веб, мобилдик, жана оюн (Unity) тиркемелерин түзүүгө болот.</li>
+            </ul>
+
+            <h2>2. Visual Studio'до .NET проект түзүү</h2>
+            <p>Кадам-кадам нускама:</p>
+            <ol>
+                <li>Visual Studioну иштетүү: "Create a new project" (Жаңы проект түзүү) баскычын тандаңыз.</li>
+                <li>Типти тандоо: Издөө тилкесине "Console" деп жазып, "Console App" (С# тилинде, .NET үчүн) шаблонун тандаңыз.</li>
+                <li>Проектти жөндөө: Project Name бөлүмүнө өз каалаган атыңызды бериңиз.</li>
+            </ol>
+
+            <h2>3. Компиляция процесси</h2>
+            <ol>
+                <li>Сиз жазган С# коду <strong>CIL (Common Intermediate Language)</strong> деген ортолук тилге которулат.</li>
+                <li>Программа иштеп жатканда <strong>JIT (Just-In-Time)</strong> компилятору аны машиналык кодго айландырат.</li>
+            </ol>
+
+            <div class="lab-task">
+                <h3>7. Практикалык тапшырма: "Интерактивдүү Анкета"</h3>
+                <p>Төмөнкү кодду Program.cs файлына жазып, иштетип көрүңүз. Бул программа колдонуучу менен суроо-жооп иретинде иштейт.</p>
+                <pre><code>using System;
+
+namespace MyFirstApp {
+    class Program {
+        static void Main(string[] args) {
+            // Колдонуучудан атын суроо
+            Console.Write("Атыңызды жазыңыз: ");
+            string name = Console.ReadLine();
+
+            // Жашын суроо
+            Console.Write("Жашыңыз канчада? ");
+            string age = Console.ReadLine();
+
+            // Жыйынтыкты чыгаруу
+            Console.WriteLine("\n--- Маалымат ---");
+            Console.WriteLine("Салам, " + name + "!");
+            Console.WriteLine("Сиз " + age + " жаштасыз.");
+
+            // Терезе жабылып калбашы үчүн
+            Console.WriteLine("\nПрограмманы жабуу үчүн каалаган баскычты басыңыз...");
+            Console.ReadKey();
+        }
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <div id="topic3" class="topic-content">
+            <h1>Практикалык иш: С++ тилинде өзгөрмөлөр, маалымат типтери жана эсептөөлөр</h1>
+            <h2>1. Киришүү: Эстутум жана өзгөрмөлөр</h2>
+            <p>Компьютердик программанын эң негизги милдети - маалыматты кабыл алуу, аны иштетүү жана жыйынтыгын берүү. Бул процессте маалыматты убактылуу сактоо үчүн өзгөрмөлөр колдонулат.</p>
+            <p>Программалоо тилинде өзгөрмө жарыялаганда, биз компьютердин ыкчам эстутумунан (RAM) белгилүү бир өлчөмдөгү жерди ээлейбиз. Ал жердин көлөмү биз тандаган маалымат тибине жараша болот.</p>
+
+            <h2>2. Маалымат типтеринин деталдуу классификациясы</h2>
+            <p>С++ тили "катуу типтештирилген" (strongly typed) тил болуп саналат. Бул дегендик, ар бир өзгөрмөнүн тиби алдын ала аныкталышы керек жана аны өзгөртүү мүмкүн эмес.</p>
+            <ul>
+                <li><strong>int (Бүтүн сандар):</strong> Оң, терс жана нөл сандар үчүн. Эстутумдагы көлөмү: 4 байт. Диапазону: -2,147,483,648 ден 2,147,483,647 ге чейин. <br><code>int salary = 55000;</code></li>
+                <li><strong>double (Бөлчөк сандар):</strong> Үтүр менен жазылган чыныгы сандар үчүн. Көлөмү: 8 байт. <br><code>double pi = 3.14159;</code></li>
+                <li><strong>char (Символдук):</strong> Жалгыз бир белгини сактоо үчүн. Жалгыз тырмакчага алынат. <br><code>char grade = 'A';</code></li>
+                <li><strong>bool (Логикалык):</strong> Эки гана маани алат: <code>true</code> (чын) же <code>false</code> (калп).</li>
+            </ul>
+
+            <h2>3. Практикалык мисалдар</h2>
+            <h3>Мисал: Тик бурчтуктун аянтын жана периметрин табуу</h3>
+            <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    double a, b;
+    std::cout << "Тик бурчтуктун жактарын киргизиңиз (а жана б): ";
+    std::cin >> a >> b;
+    
+    double area = a * b;
+    double perimeter = 2 * (a + b);
+    
+    std::cout << "Аянты: " << area << std::endl;
+    std::cout << "Периметри: " << perimeter << std::endl;
+    return 0;
+}</code></pre>
+
+            <div class="lab-task">
+                <h3>7. Студенттер үчүн лабораториялык тапшырмалар</h3>
+                <p><strong>Тапшырма 1: "Акча алмаштыргыч"</strong><br>Колдонуучудан сумманы сом менен киргизүүнү сураныңыз. Аны учурдагы курс менен доллар жана еврого айландырып берүүчү программа жазыңыз. Курс: 1 USD = 89 сом, 1 EUR = 96 сом.</p>
+                <p><strong>Тапшырма 2: "Убакытты эсептөө"</strong><br>Колдонуучу секунддардын санын киргизет (мисалы, 3665). Программа аны канча саат, канча мүнөт жана канча секунд экенин эсептеп чыгышы керек. Көрсөтмө: / жана % операторлорун колдонуңуз.</p>
+                <p><strong>Тапшырма 3: "Сандардын ордун алмаштыруу"</strong><br>Эки өзгөрмө берилген: <code>int a = 5, b = 10;</code>. Алардын маанилерин кошумча өзгөрмө колдонбой туруп орун алмаштырыңыз.</p>
+            </div>
+        </div>
+
+        <div id="topic4" class="topic-content">
+            <h1>Практикалык иш: С# тилинде маалымат типтери, маалыматты киргизүү жана форматтоо</h1>
+            <h2>1. С# тилиндеги негизги маалымат типтери</h2>
+            <p>C# бул катуу типтештирилген тил. Бул ар бир өзгөрмө белгилүү бир маалымат тибине таандык болушу керек дегенди билдирет.</p>
+            <h3>1.1 Сандык типтер</h3>
+            <ul>
+                <li><strong>int:</strong> Бүтүн сандар (4 байт). Мисалы: <code>int count = 10;</code></li>
+                <li><strong>double:</strong> Тактыгы жогору бөлчөк сандар (8 байт). Мисалы: <code>double price = 19.99;</code></li>
+                <li><strong>decimal:</strong> Финансылык эсептөөлөр үчүн өтө так тип (16 байт). Маанинин аягына 'm' тамгасы жазылат: <code>decimal tax = 15.5m;</code></li>
+            </ul>
+            <h3>1.2 Символдук жана тексттик типтер</h3>
+            <ul>
+                <li><strong>char:</strong> Жалгыз бир белги. Жалгыз тырмакча менен жазылат: <code>char grade = 'A';</code></li>
+                <li><strong>string:</strong> Тексттик сап. Кош тырмакча менен жазылат: <code>string city = "Бишкек";</code></li>
+            </ul>
+
+            <h2>2. Колдонуучудан маалымат алуу: Console.ReadLine()</h2>
+            <p>МААНИЛҮҮ: <code>Console.ReadLine()</code> ар дайым маалыматты string (текст) түрүндө кабыл алат. Эгер сан керек болсо, аны конвертациялоо керек:</p>
+            <pre><code>double som = Convert.ToDouble(Console.ReadLine());</code></pre>
+
+            <h2>3. Маалыматты форматтап чыгаруу жолдору</h2>
+            <ul>
+                <li><strong>Конкатенация:</strong> <code>Console.WriteLine("Баасы: " + price + " сом");</code></li>
+                <li><strong>Аргументтер аркылуу:</strong> <code>Console.WriteLine("Аты: {0}, Жашы: {1}", name, age);</code></li>
+                <li><strong>Интерполяция ($ белгиси):</strong> <code>Console.WriteLine($"Салам, {name}! Сиздин жашыңыз {age}де.");</code></li>
+            </ul>
+
+            <div class="lab-task">
+                <h3>Мисал: "Валюта конвертери" жана Тапшырмалар</h3>
+                <pre><code>using System;
+class Program {
+    static void Main() {
+        Console.OutputEncoding = System.Text.Encoding.UTF8; // Кирил ариби үчүн
+        Console.Write("Сом менен сумманы киргизиңиз: ");
+        double som = Convert.ToDouble(Console.ReadLine());
+        double rate = 89.50;
+        double usd = som / rate;
+        // Натыйжаны 2 белгиге чейин форматтап чыгаруу
+        Console.WriteLine($"Жыйынтыгы: {usd:F2} USD");
+    }
+}</code></pre>
+                <p><strong>Тапшырма 1: "Дене массасынын индекси (BMI)"</strong><br>Колдонуучунун салмагын (кг) жана боюн (метр) сураңыз. BMI эсептөө формуласы: <code>BMI = weight / (height * height)</code>. Жыйынтыгын экранга форматтап чыгарыңыз.</p>
+            </div>
+        </div>
+
+        <div id="topic5" class="topic-content">
+            <h1>Практикалык иш: Программалоодогу шарттуу операторлор жана логикалык чечимдер (C++ жана C#)</h1>
+            <h2>1. Киришүү: Программа эмне үчүн "ойлонушу" керек?</h2>
+            <p>Биз буга чейин сызыктуу программаларды көрдүк. Бирок реалдуу жашоодогу маселелер мынчалык жөнөкөй эмес. Программа тандоо мүмкүнчүлүгүнө ээ болушу керек.</p>
+            <p>Мисалы: Эгерде колдонуучунун паролу туура болсо, анда системага киргиз. Бул "Эгерде... анда..." логикасы программалоодо <strong>Шарттуу операторлор (Conditionals)</strong> аркылуу ишке ашат.</p>
+
+            <h2>2. С++ тилинде if-else конструкциясы</h2>
+            <pre><code>if (шарт) {
+    // Эгер шарт чын (true) болсо, бул бөлүк аткарылат
+} else {
+    // Эгер шарт калп (false) болсо, бул бөлүк аткарылат
+}</code></pre>
+
+            <h2>3. Логикалык операторлор</h2>
+            <ul>
+                <li><code>&&</code> - ЖАНА (Логикалык көбөйтүү). Шарттардын баары чын болгондо гана true берет.</li>
+                <li><code>||</code> - ЖЕ (Логикалык кошуу). Кеминде бир шарт чын болсо true берет.</li>
+                <li><code>!</code> - ТЕҢ СИЗДИК (Теткерисине айландыруу).</li>
+            </ul>
+
+            <h2>4. C# тилинде логикалык текшерүү мисалы</h2>
+            <pre><code>if (userLogin == login && userPass == pass) {
+    Console.WriteLine("Кош келиңиз! Система ачылды.");
+} else {
+    Console.WriteLine("Логин же пароль туура эмес!");
+}</code></pre>
+
+            <div class="lab-task">
+                <h3>7. Өз алдынча иштөө үчүн лабораториялык иштер</h3>
+                <p><strong>1-лаборатория: "Үч сандын чоңун табуу"</strong><br>Колдонуучу a, b, c сандарын киргизет. Программа логикалык операторлорду колдонуп, эң чоңун экранга чыгарышы керек.</p>
+                <p><strong>2-лаборатория: "Калькулятор 2.0"</strong><br>Колдонуучу эки санды жана амалды (+, -, *, /) киргизет. Эгерде бөлүүнү тандап, экинчи санды 0 деп киргизсе, программа "Ката! Нөлгө бөлүүгө болбойт!" деп чыгарышы керек.</p>
+                <p><strong>3-лаборатория: "Жыл мезгилдери"</strong><br>Айдын номерин киргизгенде (1-12), switch оператору аркылуу мезгилдин атын чыгаруу.</p>
+            </div>
+        </div>
+
+        <div id="topic6" class="topic-content">
+            <h1>Практикалык иш: С# тилинде көп варианттуу тандоо (switch) жана тернардык операторлор</h1>
+            <h2>1. Киришүү: Эмне үчүн бизге switch керек?</h2>
+            <p>Эгерде бизде бир өзгөрмөнүн 10 же 20 башка маанисин текшерүү керек болсо (мисалы, меню тандоо), if-else узун болуп, окууга татаал жана жай болуп калат. Дал ушундай учурларда <code>switch</code> оператору жардамга келет.</p>
+
+            <h2>2. switch операторунун синтаксиси жана иштөө принциби</h2>
+            <pre><code>switch (өзгөрмө) {
+    case маани1:
+        // код
+        break;
+    case maани2:
+        // код
+        break;
+    default:
+        // эч бирине туура келбесе
+        break;
+}</code></pre>
+            <p><code>break</code> - Бул абдан маанилүү элемент. Ал аткарылган варианттан кийин циклден же switch'тен чыгууну камсыз кылат.</p>
+
+            <h2>3. Тандоо операторунун заманбап өзгөчөлүктөрү (C# 8.0+)</h2>
+            <p>Жаңы С# версияларында <strong>switch expressions</strong> деп аталган кыскартылган формат бар:</p>
+            <pre><code>int day = 5;
+string dayName = day switch {
+    1 => "Дүйшөмбү",
+    2 => "Шейшемби",
+    3 => "Шаршемби",
+    4 => "Бейшемби",
+    5 => "Жума",
+    _ => "Башка күн"
+};</code></pre>
+
+            <div class="lab-task">
+                <h3>Лабораториялык тапшырмалар</h3>
+                <p><strong>Тапшырма 1: "Сандар жана Айлар"</strong><br>Колдонуучу 1ден 12ге чейин сан киргизет. switch колдонуп, ошол айдын атын жана кайсы мезгилге таандык экенин чыгарыңыз. Мисалы: 1 киргизилсе -> "Январь, Кыш мезгили".</p>
+                <p><strong>Тапшырма 2: "Фигуранын аянтын эсептөө"</strong><br>Колдонуучуга меню чыгарыңыз: 1. Квадрат, 2. Тегерек, 3. Тик бурчтук. Колдонуучу тандаган фигурага жараша анын параметрлерин сурап, аянтын эсептеп бериңиз.</p>
+                <p><strong>Тапшырма 3: "Тернардык текшерүүчү"</strong><br>Тернардык операторду (<code>? :</code>) колдонуп, сан жуп же так экенин аныктап, жыйынтыгын бир сап код менен чыгарыңыз.</p>
+            </div>
+        </div>
+
+        <div id="topic7" class="topic-content">
+            <h1>Практикалык иш: С++ тилинде циклдер (for, while) жана алардын колдонулушу</h1>
+            <h2>1. Киришүү: Цикл түшүнүгү жана зарылчылыгы</h2>
+            <p>Цикл (Loop) — бул программанын ичиндеги белгилүү бир код блогун бир нече жолу кайталап аткарууну камсыз кылган башкаруучу конструкция.</p>
+            <p>Циклдер эки негизги түргө бөлүнөт:</p>
+            <ol>
+                <li>Кайталоо саны белгилүү болгон циклдер (көбүнчө <code>for</code>).</li>
+                <li>Шартка жараша кайталануучу циклдер (көбүнчө <code>while</code>).</li>
+            </ol>
+
+            <h2>2. for цикли: Түзүлүшү жана параметрлери</h2>
+            <pre><code>for (инициализация; шарт; өзгөрүү) {
+    // Циклдин денеси
+}</code></pre>
+
+            <h2>3. Практикалык мисал: Факториалды эсептөө</h2>
+            <p>Факториал - 1ден n-ге чейинки бардык сандардын көбөйтүндүсү. Мисалы: 5! = 1 * 2 * 3 * 4 * 5 = 120.</p>
+            <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    long long factorial = 1;
+    cout << "Сан киргизиңиз: ";
+    cin >> n;
+
+    for (int i = 1; i <= n; i++) {
+        factorial = factorial * i;
+    }
+
+    cout << n << "! = " << factorial << endl;
+    return 0;
+}</code></pre>
+
+            <div class="lab-task">
+                <h3>5. Лабораториялык иштер (Өз алдынча иштөө үчүн)</h3>
+                <p><strong>1-лаборатория: "Сандардын суммасы"</strong><br>Колдонуучу бир санды киргизет. Программа 1ден ошол санга чейинки бардык сандардын суммасын таап бериши керек. (Мисалы: 5 киргизилсе, 1+2+3+4+5=15).</p>
+                <p><strong>2-лаборатория: "Көбөйтүү таблицасы"</strong><br>Колдонуучу киргизген сандын көбөйтүү таблицасын (1ден 10го чейин) экранга чыгарыңыз.</p>
+                <p><strong>3-лаборатория: "Чексиз киргизүү"</strong><br>while циклин колдонуп, колдонуучу 0 санын киргизмөйүнчө сандарды сурай берген программа жазыңыз.</p>
+            </div>
+        </div>
+
+        <div id="topic8" class="topic-content">
+            <h1>Практикалык иш: С# тилинде do-while циклы жана ички циклдер (Nested Loops)</h1>
+            <h2>1. do-while циклы: Өзгөчөлүгү жана синтаксиси</h2>
+            <p>While жана for циклдери "алдын ала шарттуу" циклдер деп аталат. Эгер шарт жалган болсо, цикл бир да жолу иштебеши мүмкүн.</p>
+            <p><code>do-while</code> бул "кийинки шарттуу" цикл. Анын негизги айырмасы: <strong>циклдин денеси кеминде бир жолу аткарылат</strong>, андан кийин гана шарт текшерилет. Акырында үтүрлүү чекит (;) сөзсүз коюлат.</p>
+            <pre><code>do {
+    // Аткарылуучу код
+} while (шарт);</code></pre>
+
+            <h2>2. Чексиз цикл (Infinite Loop)</h2>
+            <p>Чексиз цикл бул токтотуу шарты эч качан аткарылбаган же шарты дайыма "чын" (true) болуп калган цикл. Мисалы: <code>while (true) { ... }</code>.</p>
+
+            <h2>3. Практикалык мисал: Сандардын суммасын эсептөө</h2>
+            <pre><code>int sum = 0;
+int number;
+do {
+    Console.Write("Сан киргизиңиз (токтотуу үчүн 0): ");
+    number = Convert.ToInt32(Console.ReadLine());
+    sum += number;
+} while (number != 0);
+
+Console.WriteLine($"Киргизилген сандардын суммасы: {sum}");</code></pre>
+
+            <div class="lab-task">
+                <h3>5. Лабораториялык иштер</h3>
+                <p><strong>Тапшырма 1: "Жылдызчалардан фигура түзүү"</strong><br>Ички циклди колдонуп, экранга төмөнкүдөй үч бурчтукту чыгарыңыз:<br>*<br>**<br>***<br>****<br>*****</p>
+                <p><strong>Тапшырма 2: "Пароль текшерүү"</strong><br>do-while циклин колдонуп, колдонуучу туура паролду ("12345") киргизмөйүнчө кайра-кайра сурай берүүчү программа жазыңыз. Максималдуу 3 мүмкүнчүлүк бериңиз.</p>
+            </div>
+        </div>
+
+        <div id="topic9" class="topic-content">
+            <h1>Практикалык иш: С++ тилинде бир өлчөмдүү массивдер менен иштөө</h1>
+            <h2>1. Массив түшүнүгү жана жарыялоо</h2>
+            <p>Массив бул бир эле типтеги өзгөрмөлөрдүн эстутумда ирети менен жайгашкан жыйындысы. Ар бир элементтин өзүнүн индекси болот.</p>
+            <p><strong>Маанилүү:</strong> С++ тилинде массивдин индекстери ар дайым <strong>0дөн башталат</strong>. Эгер массивдин өлчөмү 5 болсо, анын индекстери: 0, 1, 2, 3, 4.</p>
+            <pre><code>int numbers[5]; // 5 бүтүн сандан турган бош массив
+int grades[] = {5, 4, 3, 5, 2}; // Маанилери берилген массив</code></pre>
+
+            <h2>2. Массивди сорттоо (Жөнөкөй "Көбүк" ыкмасы - Bubble Sort)</h2>
+            <p>Мында коңшу элементтер салыштырылат жана орун алмаштырылат:</p>
+            <pre><code>for (int i = 0; i < n - 1; i++) {
+    for (int j = 0; j < n - i - 1; j++) {
+        if (arr[j] > arr[j + 1]) {
+            // Орун алмаштыруу (swap)
+            int temp = arr[j];
+            arr[j] = arr[j + 1];
+            arr[j + 1] = temp;
+        }
+    }
+}</code></pre>
+
+            <div class="lab-task">
+                <h3>6. Өз алдынча иштөө үчүн тапшырмалар</h3>
+                <p><strong>Тапшырма 1: "Терс сандарды саноо"</strong><br>Өлчөмү 10 болгон массив түзүңүз. Колдонуучу киргизген сандардын ичинен канчасы терс сан экенин жана алардын суммасын эсептеңиз.</p>
+                <p><strong>Тапшырма 2: "Элементтерди издөө"</strong><br>Массивдин эң чоң (max) жана эң кичине (min) элементтерин таап, алардын экранга чыгаруучу программасын түзүңүз.</p>
+            </div>
+        </div>
+
+        <div id="topic10" class="topic-content">
+            <h1>Практикалык иш: С# тилинде String, Массивдер жана Коллекциялар</h1>
+            <h2>1. String (Тексттик саптар) жана анын методдору</h2>
+            <p>C# тилинде string бул жөн гана текст эмес, ал символдордун (char) топтомунан турган объект. Негизги методдору:</p>
+            <ul>
+                <li><code>Length</code>: Саптын узундугун кайтарат.</li>
+                <li><code>ToUpper() / ToLower()</code>: Регистрди өзгөртөт.</li>
+                <li><code>Contains()</code>: Тексттин ичинде белгилүү бир сөз бар экенин текшерет.</li>
+                <li><code>Replace()</code>: Тексттин бир бөлүгүн экинчисине алмаштырат.</li>
+                <li><code>Split()</code>: Текстти белгиленген символ боюнча бөлүктөргө бөлөт.</li>
+            </ul>
+
+            <h2>2. List&lt;T&gt; (Динамикалык массив)</h2>
+            <p>Массивдин эң чоң кемчилиги анын өлчөмүн кийин өзгөртүүгө болбойт. Эгер элементтери кошулуп же өчүп туруучу тизме керек болсо, <code>List&lt;T&gt;</code> колдонулат.</p>
+            <ul>
+                <li><code>Add(item)</code>: Жаңы элемент кошот.</li>
+                <li><code>Remove(item)</code>: Элементти өчүрөт.</li>
+                <li><code>Count</code>: Элементтердин санын көрсөтөт.</li>
+            </ul>
+            <pre><code>List&lt;string&gt; students = new List&lt;string&gt;();
+students.Add("Айбек");
+students.Add("Нуриза");
+students.Remove("Айбек");
+Console.WriteLine("Студенттердин саны: " + students.Count);</code></pre>
+
+            <div class="lab-task">
+                <h3>6. Лабораториялык иштер</h3>
+                <p><strong>Тапшырма 1: "Сөздөрдү саноо"</strong><br>Колдонуучу бир сүйлөм киргизет. Программа андагы сөздөрдүн санын жана эң узун сөздү таап бериши керек. Жардам: <code>string.Split(' ')</code> методун колдонуңуз.</p>
+                <p><strong>Тапшырма 2: "Сатып алуулар тизмеси (Shopping List)"</strong><br><code>List&lt;string&gt;</code> колдонуп, соода тизмесин башкаруучу программа жазыңыз. Колдонуучу товар кошо алат жана өчүрө алат.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showTopic(topicId) {
+            // Бардык контенттерди жашыруу
+            const contents = document.querySelectorAll('.topic-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Тандалган контентти көрсөтүү
+            const activeContent = document.getElementById(topicId);
+            if (activeContent) {
+                activeContent.classList.add('active');
+            }
+
+            // Сайдбардагы активдүү менюну өзгөртүү
+            const menuItems = document.querySelectorAll('.sidebar-menu li');
+            menuItems.forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Баскан элементтин ата-энесине (li) active классын кошуу
+            const clickedLink = event.currentTarget;
+            clickedLink.parentElement.classList.add('active');
+
+            // Контентти өйдө жакка жылдыруу (scroll to top)
+            document.querySelector('.main-content').scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
